@@ -38,3 +38,9 @@ function shopStatus(date) {
   }
   return { open: false, minutes, text: `Closed. Opens tomorrow at ${opens}` };
 }
+
+// Which day it is at the shop, counted from the day the site opened (25 December 2026 is day 1).
+function shopDay(date) {
+  const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: HOURS.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+  return Math.round((Date.parse(ymd) - Date.parse('2026-12-24')) / 864e5);
+}

@@ -16,11 +16,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F9CBD4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2323368A'/%3E%3Ccircle cx='16' cy='16' r='13' fill='%23FFF6EA'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='%238A4522'/%3E%3Cpath d='M16 22c-9-6-5-11 0-7 5-4 9 1 0 7z' fill='%23FFF6EA'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Modak&display=swap">
+<link rel="canonical" href="https://bhaisahab456.github.io/kohra-coffee/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="fonts/modak.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="hours.js"></script>
+<script defer src="days.js"></script>
+<script defer src="latte.js"></script>
+<script defer src="shop.js"></script>
+<script>
+  // Before anything shows: are the lamps on? (India is 5.5 hours ahead of UTC. shop.js takes over from here.)
+  document.documentElement.classList.add('js');
+  (h => { if (h >= 18 || h < 6.5) document.documentElement.classList.add('evening'); })((Date.now() / 36e5 + 5.5) % 24);
+</script>
 </head>
 <body>
 <a class="skip" href="#menu">Skip to the menu</a>
@@ -37,6 +47,7 @@
   <symbol id="chocolate" viewBox="0 0 100 100"><path d="M78 50h11" stroke="#F7AFBD" stroke-width="13" stroke-linecap="round"/><circle cx="50" cy="50" r="36" fill="#F7AFBD"/><circle cx="50" cy="50" r="32" fill="#FFF6EA"/><circle cx="50" cy="50" r="29" fill="#4E2114"/><path d="M50 34c9-3 17 4 15 11 6 5 1 15-7 14-4 7-15 6-17-1-9 0-12-11-5-15-1-7 7-12 14-9z" fill="#FFF6EA"/><path d="M45 44l10 4M56 40l3 8M43 53l8 1" stroke="#7E3D20" stroke-width="2.5" stroke-linecap="round"/></symbol>
   <symbol id="bun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#FFF6EA"/><circle cx="50" cy="50" r="38.5" fill="none" stroke="#6F86E0" stroke-width="2.5"/><circle cx="50" cy="50" r="30" fill="#C97A2C"/><circle cx="50" cy="49" r="27" fill="#E5A04A"/><rect x="40" y="40" width="19" height="17" rx="4" fill="#FFE68A" transform="rotate(-14 50 48)"/><g fill="#FFF1D2"><ellipse cx="33" cy="42" rx="2.4" ry="1.4"/><ellipse cx="66" cy="38" rx="2.4" ry="1.4"/><ellipse cx="64" cy="62" rx="2.4" ry="1.4"/><ellipse cx="38" cy="64" rx="2.4" ry="1.4"/><ellipse cx="50" cy="29" rx="2.4" ry="1.4"/></g></symbol>
   <symbol id="cinnamon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#FFF6EA"/><circle cx="50" cy="50" r="38.5" fill="none" stroke="#6F86E0" stroke-width="2.5"/><circle cx="50" cy="50" r="31" fill="#D98F42"/><path d="M51 50a3.5 3.5 0 0 1 5 3a8 8 0 0 1-14 3a12.500 12.500 0 0 1 10-19a17 17 0 0 1 16 21a21.500 21.500 0 0 1-37 7a26 26 0 0 1 4-37" fill="none" stroke="#7E3D20" stroke-width="4" stroke-linecap="round"/><path d="M36 26c8-4 20-5 28 0M27 60c2 7 7 12 13 15M72 68c3-4 5-8 5-13" fill="none" stroke="#FFF6EA" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="bake" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#FFF6EA"/><circle cx="50" cy="50" r="38.5" fill="none" stroke="#6F86E0" stroke-width="2.5"/><path d="M50 78L24 34q26-18 52 0z" fill="#8A4522"/><path d="M50 72L29 36q21-13 42 0z" fill="#C97A2C"/><path d="M24 34q26-18 52 0l-3 5q-23-15-46 0z" fill="#F7AFBD"/><circle cx="50" cy="31" r="5" fill="#C9506A"/><g fill="#FFF1D2"><circle cx="42" cy="46" r="2"/><circle cx="56" cy="44" r="2"/><circle cx="50" cy="56" r="2"/></g></symbol>
   <symbol id="soup" viewBox="0 0 100 100"><path d="M66 60l27 5-14 23z" fill="#C97A2C"/><path d="M69 63l19 4-10 16z" fill="#F0BE74"/><circle cx="46" cy="46" r="38" fill="#6F86E0"/><circle cx="46" cy="46" r="34" fill="#FFF6EA"/><circle cx="46" cy="46" r="30" fill="#DB4A2B"/><path d="M30 50c5-13 20-15 27-6 5 8-5 15-12 9" fill="none" stroke="#F59A78" stroke-width="5" stroke-linecap="round"/><g fill="#3B1A10"><circle cx="36" cy="34" r="1.8"/><circle cx="55" cy="32" r="1.8"/><circle cx="60" cy="58" r="1.8"/><circle cx="38" cy="63" r="1.8"/></g></symbol>
   <symbol id="rajma" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#AEB6C4"/><circle cx="50" cy="50" r="41" fill="#DCE1E9"/><path d="M50 16a34 34 0 0 0-14 65c4-20 6-44 14-65z" fill="#fff"/><path d="M53 16a34 34 0 0 1-14 66c3-22 6-46 14-66z" fill="#8C2F1E"/><g fill="#5C190F"><ellipse cx="60" cy="34" rx="6" ry="4" transform="rotate(30 60 34)"/><ellipse cx="72" cy="46" rx="6" ry="4" transform="rotate(-30 72 46)"/><ellipse cx="58" cy="52" rx="6" ry="4"/><ellipse cx="70" cy="61" rx="6" ry="4" transform="rotate(40 70 61)"/><ellipse cx="55" cy="70" rx="6" ry="4" transform="rotate(-20 55 70)"/></g><path d="M62 42l4-4 2 5z" fill="#5E9B4E"/></symbol>
 </svg>
@@ -50,6 +61,7 @@
     <a href="#borrow">Borrow</a>
     <a href="#visit">Visit</a>
   </nav>
+  <button type="button" class="lamp" id="lamp" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v5" stroke="currentColor" stroke-width="2.4"/><path d="M8 6h8l6 9H2z" fill="currentColor"/><path class="glow" d="M8.500 17a3.500 3.500 0 0 0 7 0z" fill="currentColor"/></svg>Lamps</button>
 </header>
 
 <!-- ============ The cup ============ -->
@@ -63,24 +75,37 @@
   <div class="cup">
     <svg viewBox="-520 -520 1040 1040" aria-hidden="true">
       <circle cx="26" cy="38" r="474" fill="#C9506A" opacity=".34"/>
-      <circle r="474" fill="#FFFDF8"/><circle r="452" fill="none" stroke="#23368A" stroke-width="15"/><circle r="392" fill="#F3EDE6"/>
+      <circle r="474" fill="#FFFDF8"/><circle class="rim" r="452" fill="none" stroke="#23368A" stroke-width="15"/><circle r="392" fill="#F3EDE6"/>
       <circle cx="18" cy="28" r="352" fill="#23368A" opacity=".17"/>
       <g transform="rotate(-38)"><path d="M320-52h96q56 0 56 52t-56 52h-96z" fill="#FFFDF8"/><path d="M330-52h86q56 0 56 52t-56 52h-86" fill="none" stroke="#23368A" stroke-width="14"/><path d="M350-20h62q20 0 20 20t-20 20h-62z" fill="#D9D2CC"/></g>
-      <circle r="346" fill="#FFFDF8"/><circle r="339" fill="none" stroke="#23368A" stroke-width="15"/><circle r="316" fill="#E4DBD2"/>
+      <circle r="346" fill="#FFFDF8"/><circle class="rim" r="339" fill="none" stroke="#23368A" stroke-width="15"/><circle r="316" fill="#E4DBD2"/>
       <circle r="302" fill="#8A4522"/>
       <!-- a biscuit on the saucer -->
       <g transform="translate(-300 304)"><circle cx="5" cy="8" r="58" fill="#23368A" opacity=".17"/><circle r="58" fill="#CE8A3E"/><circle r="52" fill="#E8B268"/><path d="M-30-14l22 9 8-20M-12 34l12-20 28 6M20-28l6 16" stroke="#B9712B" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
     </svg>
-    <canvas id="coffee" role="img" aria-label="A cup of coffee from above, with milk poured in a pattern."></canvas>
+    <canvas id="coffee" tabindex="0" role="application" aria-label="Your cup of coffee, seen from above. Arrow keys move the milk jug, hold Space to pour, and hold Shift with an arrow key to pull the milk through."></canvas>
+    <div class="cup-tools" role="group" aria-label="Your cup">
+      <button type="button" id="undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L3 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+      <button type="button" id="fresh" data-pattern="fresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v7a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.500a3 3 0 0 1 0 6H17M8 2v3M13 2v3"/></svg>Fresh</button>
+      <button type="button" id="save" aria-label="Save a picture of your cup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.500l5 5 5-5M4 20.500h16"/></svg>Save</button>
+    </div>
   </div>
 
   <div class="pour" id="pour">
-    <p id="pour-says" role="status">Press on the coffee to pour milk. Drag to pull it through.</p>
-    <div class="patterns" role="group" aria-label="Pour a pattern">
+    <div class="today">
+      <canvas id="target" width="192" height="192" aria-hidden="true"></canvas>
+      <div>
+        <h2>Today’s pour: <span id="today-name"></span></h2>
+        <p id="pour-says" role="status">Copy it by hand to earn today’s stamp. Press to pour, drag to pull through.</p>
+      </div>
+    </div>
+    <div class="patterns" role="group" aria-label="Have one poured for you">
+      <button type="button" data-pattern="today">Show me</button>
       <button type="button" data-pattern="heart">Heart</button>
       <button type="button" data-pattern="tulip">Tulip</button>
       <button type="button" data-pattern="fern">Fern</button>
-      <button type="button" data-pattern="fresh">Fresh cup</button>
+      <button type="button" data-pattern="flower" data-stamps="3" hidden>Flower</button>
+      <button type="button" data-pattern="hearts" data-stamps="6" hidden>Two hearts</button>
     </div>
   </div>
 </section>
@@ -91,7 +116,8 @@
 <section class="menu" id="menu" aria-labelledby="menu-title">
   <div class="menu-head">
     <h2 id="menu-title">What’ll it be?</h2>
-    <p>Everything is vegetarian. The buns have egg in them and the bread doesn’t. Oat milk costs the same as milk. A second cup of whatever coffee you just finished is ₹40.</p>
+    <p>Everything is vegetarian. The buns and cakes have egg in them and the bread doesn’t. Oat milk costs the same as milk. A second cup of whatever coffee you just finished is ₹40.</p>
+    <p class="decide">Can’t decide? <button type="button" class="button" id="surprise">Surprise me</button></p>
   </div>
 
   <div class="lists">
@@ -114,6 +140,7 @@
       </ul>
       <h3>To eat</h3>
       <ul>
+        <li data-art="bake" data-price="130" data-one="slice of cake" data-many="slices of cake"><h4 id="bake-name">Cake of the day</h4><p>Today’s bake. Tomorrow it’s something else.</p></li>
         <li data-art="bun" data-price="60" data-one="butter bun" data-many="butter buns"><h4>Butter bun</h4><p>Toasted on the stove top.</p></li>
         <li data-art="cinnamon" data-price="120" data-one="cinnamon bun" data-many="cinnamon buns"><h4>Cinnamon bun</h4><p>Out at nine, usually gone by noon.</p></li>
         <li data-art="soup" data-price="220" data-one="tomato soup" data-many="tomato soups"><h4>Tomato soup and toast</h4><p>Black pepper, no cream.</p></li>
@@ -134,7 +161,11 @@
       <p class="say" id="say">Nothing on it yet. Add something and we’ll work out what to say at the counter.</p>
       <p class="total" id="total" hidden></p>
     </div>
-    <button type="button" class="button plain" id="empty" hidden>Empty the tray</button>
+    <div class="tray-do">
+      <button type="button" class="button" id="another" hidden>Something else</button>
+      <button type="button" class="button" id="send" hidden>Send to a friend</button>
+      <button type="button" class="button plain" id="empty" hidden>Empty the tray</button>
+    </div>
   </aside>
 
   <a class="tray-bar" id="tray-bar" href="#tray" hidden></a>
@@ -235,6 +266,26 @@
     </div>
   </div>
 </section>
+
+<!-- ============ The stamp card ============ -->
+<section class="again" id="card" aria-labelledby="again-title">
+  <div class="card">
+    <h2 id="again-title">Come back tomorrow</h2>
+    <ol id="stamps" role="img" aria-label="Stamp card"></ol>
+    <p id="card-says">Pour today’s pattern by hand and you get a stamp. Skip a day if you like, because the stamps stay.</p>
+  </div>
+  <div class="next">
+    <dl>
+      <div><dt>Tomorrow’s pour</dt><dd id="next-pour">rings</dd></div>
+      <div><dt>Tomorrow’s bake</dt><dd id="next-bake">Walnut brownie</dd></div>
+      <div><dt>Three stamps</dt><dd>The flower, poured for you</dd></div>
+      <div><dt>Six stamps</dt><dd>Two hearts, poured for you</dd></div>
+      <div><dt>Ten stamps</dt><dd>A gold rim on your cup, for good</dd></div>
+    </dl>
+    <p>Your stamps and tray are kept in this browser only. Nobody else can see them.</p>
+    <button type="button" class="button" id="install" hidden>Keep Kohra on this device</button>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -251,9 +302,5 @@
     <p><a href="#top">Back to a full cup</a></p>
   </div>
 </footer>
-
-<script src="hours.js"></script>
-<script src="latte.js"></script>
-<script src="shop.js"></script>
 </body>
 </html>

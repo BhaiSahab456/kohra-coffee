@@ -1,0 +1,14 @@
+{
+  "name": "Kohra Coffee",
+  "short_name": "Kohra",
+  "description": "A made-up coffee shop, designed for fun. Pour your own latte art, fill a tray and pet the cat.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDE8EC",
+  "theme_color": "#F9CBD4",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
